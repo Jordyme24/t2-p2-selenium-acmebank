@@ -14,3 +14,7 @@ Feature: Login
     And Se escribe el password "clave_falsa"
     And Se hace clic en el boton de login
     Then Se verifica que el mensaje es "Credenciales inválidas"
+
+  Scenario: Campos vacios
+    When Se hace clic en el boton de login
+    Then Se verifica que el mensaje es "Todos los campos son obligatorios"
