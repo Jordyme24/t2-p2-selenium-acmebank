@@ -3,8 +3,8 @@ package steps;
 import io.cucumber.java.Before;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-
 import java.time.Duration;
+import io.cucumber.java.After;
 
 public class GlobalSteps {
     WebDriver driver;
@@ -15,5 +15,9 @@ public class GlobalSteps {
         driver.manage().window().maximize();
         driver.manage().deleteAllCookies();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+    }
+    @After
+    public void teardown() {
+        driver.quit();
     }
 }
