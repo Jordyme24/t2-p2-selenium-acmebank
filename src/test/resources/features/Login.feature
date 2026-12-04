@@ -8,3 +8,9 @@ Feature: Login
     And Se escribe el password "12345"
     And Se hace clic en el boton de login
     Then Se verifica que el mensaje es "Bienvenido, admin"
+
+  Scenario: Credenciales invalidas
+    When Se escribe el username "usuario_falso"
+    And Se escribe el password "clave_falsa"
+    And Se hace clic en el boton de login
+    Then Se verifica que el mensaje es "Credenciales inválidas"
